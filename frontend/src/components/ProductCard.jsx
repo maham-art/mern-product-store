@@ -1,19 +1,23 @@
 import { Box, HStack, Heading, IconButton, Image, Text, useColorModeValue, useToast,
     Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter,
-    Button, Input, VStack, useDisclosure } from "@chakra-ui/react"; // ✅ added modal imports
+    Button, Input, VStack, useDisclosure } from "@chakra-ui/react"; 
 import { DeleteIcon, EditIcon } from "@chakra-ui/icons";
+
+
 import { useProductStore } from "../store/product";
-import { useState } from "react"; // ✅ added
+import { useState } from "react"; 
 
 const ProductCard = ({ product }) => {
     const textColor = useColorModeValue("gray.600", "gray.200");
     const bg = useColorModeValue("white", "gray.800");
-    const { deleteProduct, updateProduct } = useProductStore(); // ✅ added updateProduct
+    const { deleteProduct, updateProduct } = useProductStore(); 
     const toast = useToast();
-    const { isOpen, onOpen, onClose } = useDisclosure(); // ✅ added
-    const [updatedProduct, setUpdatedProduct] = useState({ // ✅ added
+    const { isOpen, onOpen, onClose } = useDisclosure(); 
+    const [updatedProduct, setUpdatedProduct] = useState({ 
         name: product.name,
         price: product.price,
+
+        
         image: product.image,
     });
 
@@ -26,11 +30,19 @@ const ProductCard = ({ product }) => {
         }
     };
 
-    const handleUpdateProduct = async () => { // ✅ added
+
+
+    const handleUpdateProduct = async () => { 
         const { success, message } = await updateProduct(product._id, updatedProduct);
         if (!success) {
+
+
+
             toast({ title: "Error", description: message, status: "error", duration: 3000, isClosable: true });
         } else {
+
+
+
             toast({ title: "Success", description: "Product updated", status: "success", duration: 3000, isClosable: true });
             onClose();
         }
